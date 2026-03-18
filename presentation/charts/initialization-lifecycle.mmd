@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    participant D as Developer/CI
+    participant B as UI Build Pipeline
+    participant S as MCP Server Process
+    participant C as Config Resolver
+    participant DS as Article Dataset
+    participant WR as Widget Loader
+    participant G as ChatGPT Host
+
+    D->>B: Build UI SDK
+    B->>B: Discover entries (article-list, article-preview)
+    B->>B: Bundle JS/CSS + inline into self-contained HTML
+    B-->>S: Dist artifacts available
+
+    Note over S: Server starts (or serverless cold start)
+    S->>S: Waits for MCP traffic
+
+    G->>S: First MCP request arrives
+    S->>S: ensureWidgetsInitialized() (lazy)
+
+    S->>C: Resolve BLOG_DATA_PATH and UI_ASSETS_DIR
+    C-->>S: Effective runtime paths
+
+    S->>DS: Load and validate articles
+    DS-->>S: In-memory article index
+
+    S->>WR: Initialize list + preview widgets
+    WR->>WR: Prefer prebuilt HTML, fallback to dynamic inlining
+    WR-->>S: templateUri + HTML + invocation metadata
+
+    S->>S: Register resources + tools
+    S-->>G: Ready to execute tool call and return widget output
+
+    Note over S,G: Subsequent requests skip initialization\nand reuse loaded data/widgets

@@ -1,0 +1,27 @@
+{
+  "name": "widgetbridge-sdk",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "WidgetBridge SDK with MCP server and UI widgets for delivering rich, interactive content",
+  "private": true,
+  "workspaces": [
+    "ui-sdk",
+    "mcp-server"
+  ],
+  "scripts": {
+    "build": "pnpm --filter ui-sdk build",
+    "serve": "pnpm --filter ui-sdk serve",
+    "dev": "pnpm --filter ui-sdk dev",
+    "tsc": "pnpm --filter ui-sdk tsc",
+    "mcp:start": "pnpm --filter mcp-server start"
+  },
+  "keywords": [
+    "ui",
+    "widgets",
+    "mcp",
+    "server"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.24.0"
+}

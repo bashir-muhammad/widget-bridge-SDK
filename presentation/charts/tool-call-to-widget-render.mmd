@@ -1,0 +1,31 @@
+sequenceDiagram
+    autonumber
+    participant U as User in ChatGPT
+    participant G as ChatGPT Orchestrator
+    participant M as Unic MCP Server
+    participant A as Article Service
+    participant W as Widget Registry
+    participant R as Widget Runtime (React)
+
+    U->>G: Natural-language request (e.g., "Find AI articles")
+    G->>M: MCP tool call (search_articles, args)
+
+    Note over M: handleMcpRequest()\nCORS + session headers + stream accept
+    M->>M: ensureWidgetsInitialized()
+    Note over M: initializeApp() once\nload blogposts + init widget templates
+
+    M->>A: searchArticles(query, limit)
+    A-->>M: matched articles
+
+    M->>M: createSearchWidgetPayload(results)
+    M-->>G: Tool result:\ncontent + structuredContent + _meta(openai/outputTemplate)
+
+    G->>W: Resolve outputTemplate (ui://widget/article-list.html)
+    W-->>G: text/html+skybridge widget resource
+
+    G->>R: Mount sandbox + inject window.openai.toolOutput
+    R->>R: useWidgetProps("toolOutput")
+    R->>R: parse + normalize payload
+    R-->>U: Rendered article-list widget in chat
+
+    Note over G,R: Same pattern for get_article_preview\nwith article-preview template
