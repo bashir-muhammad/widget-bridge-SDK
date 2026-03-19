@@ -101,7 +101,7 @@ function createBlogServer() {
     {
       title: "Search articles",
       description:
-        "Search for Unic magazine articles by keyword. Returns matching articles with titles, summaries, and links.",
+        "Search for blog articles by keyword. Returns matching articles with titles, summaries, and links.",
       inputSchema: {
         query: z.string().describe("The search query to find articles"),
         limit: z
